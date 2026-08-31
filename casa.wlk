@@ -1,2 +1,48 @@
 object casa {
+    var cuentaDeLaCasa = cuentaDeMantenimiento
+    var gastosDelMes = 0    
+        method gasto(monto){
+            cuentaDeLaCasa.extraer(monto)
+            gastosDelMes = gastosDelMes + monto
+        }
+        method cambioDeMes() {
+            gastosDelMes = 0
+        }
+}        
+
+object cuentaCorriente {
+    var saldo = 0
+    var gastosDelMes = 0
+        method depositar(monto) {
+            saldo = saldo + monto
+        }
+        method extraer(monto){
+            saldo = saldo - monto
+            gastosDelMes = gastosDelMes + monto
+        }
+        method saldo() {
+            return saldo
+        }
+        method cambioDeMes(){
+            gastosDelMes = 0
+        }
+}
+
+object cuentaDeMantenimiento {
+    var saldo = 0
+    var gastosDelMes = 0
+    var costoDeOperacion = 20
+        method depositar(monto) {
+             if (monto > saldo) {saldo = saldo + monto} else self.error("No se puede depositar un monto menor al saldo actual")
+        }
+        method extraer(monto){
+            saldo = saldo - monto
+            gastosDelMes = gastosDelMes + monto
+        }
+        method saldo() {
+            return saldo
+        }
+        method cambioDeMes(){
+            gastosDelMes = 0
+        }
 }
