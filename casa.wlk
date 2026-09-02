@@ -33,8 +33,8 @@ object cuentaDeMantenimiento {
     var gastosDelMes = 0
     var costoDeOperacion = 20
         method depositar(monto) {
-             if (monto > saldo) {saldo = saldo + monto} else self.error("No se puede depositar un monto menor al saldo actual")
-        }
+             self.validarCostoDeOperacion()
+             saldo =+ monto
         method extraer(monto){
             saldo = saldo - monto
             gastosDelMes = gastosDelMes + monto
@@ -45,4 +45,8 @@ object cuentaDeMantenimiento {
         method cambioDeMes(){
             gastosDelMes = 0
         }
+        method validarCostoDeOperacion(){
+            if (not monto > saldo) self.error ("No se puede depositar un monto menor al saldo actual")
+        }
+ }
 }
