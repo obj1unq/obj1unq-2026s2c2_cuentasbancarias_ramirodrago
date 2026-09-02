@@ -68,12 +68,21 @@ object cuentaDeMantenimiento {
             cuentaPrimaria.depositar(monto)
         }
         method extrater(monto){
-            
+            self.validarSaldoDeCuentaPrimaria()
         }
-        method saldo(){
-            return saldo
+        method saldo(monto){
+            return cuentaPrimaria.depositar(monto)
+        }
+        method saldoDeLaPrimaria(){
+            return cuentaPrimaria.saldo()   
+        }
+        method saldoDeLaSecundaria(){
+            return cuentaSecundaria.saldo()
         }
         method cambioDeMes(){
             gastosDelMes = 0
+        }
+        method validarSaldoDeCuentaPrimaria(){
+            if (not cuentaPrimaria.saldo() == 0) self.error ("el saldo es 0")
         }
  }
