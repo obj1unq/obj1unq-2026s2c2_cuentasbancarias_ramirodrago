@@ -1,9 +1,10 @@
 import casa.*
 
 describe "casa de pepe y julian" {
-
-  // Descomentar si hiciera falta un metodo para inicializar el ambiente
-  // method initialize() {
-  // }
-
+    
+    test "configuro la cuenta bancaria de la casa"{
+      cuentaCorriente.depositar(300)
+      casa.cuentaDeLaCasa(cuentaCorriente)
+      assert.equals(0,casa.gastosDelMes())
+    }
 }
