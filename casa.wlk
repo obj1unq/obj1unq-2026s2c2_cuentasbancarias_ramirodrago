@@ -8,6 +8,12 @@ object casa {
         method cambioDeMes() {
             gastosDelMes = 0
         }
+        method cuentaDeLaCasa(cuentaBancaria){
+            cuentaDeLaCasa = cuentaBancaria
+        }
+        method saldo(){
+            cuentaDeLaCasa.saldo()
+        }
 }        
 
 object cuentaCorriente {
@@ -50,5 +56,24 @@ object cuentaDeMantenimiento {
             if (not (monto > saldo)) {
                 self.error ("No se puede depositar un monto menor al saldo actual")
             }
+        }
+ }
+
+ object cuentaCombinada(){
+    var saldo = 0
+    var gastosDelMes = 0
+    var cuentaPrimaria = cuentaCorriente
+    var cuentaSecundaria = cuentaDeMantenimiento
+        method depositar(monto){
+            cuentaPrimaria.depositar(monto)
+        }
+        method extrater(monto){
+            
+        }
+        method saldo(){
+            return saldo
+        }
+        method cambioDeMes(){
+            gastosDelMes = 0
         }
  }
